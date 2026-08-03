@@ -5,7 +5,7 @@ import '../styles/global.css';
 import { PREMIUM_PRICE_EUR } from '../constants';
 
 interface Props {
-  lang: 'en' | 'de' | 'fr';
+  lang: 'en' | 'de' | 'fr' | 'pl';
 }
 
 const { lang } = Astro.props;
@@ -13,8 +13,8 @@ const t = translations[lang];
 
 const base = 'https://strategy-tracker.lawley.de';
 const canonical = lang === 'en' ? `${base}/faq` : `${base}/${lang}/faq`;
-const langPaths: Record<string, string> = { en: '/', de: '/de/', fr: '/fr/' };
-const faqPaths: Record<string, string> = { en: '/faq', de: '/de/faq', fr: '/fr/faq' };
+const langPaths: Record<string, string> = { en: '/', de: '/de/', fr: '/fr/', pl: '/pl/' };
+const faqPaths: Record<string, string> = { en: '/faq', de: '/de/faq', fr: '/fr/faq', pl: '/pl/faq' };
 
 type FAQItem = { q: string; a: string };
 type FAQSection = { heading: string; items: FAQItem[] };
@@ -42,7 +42,7 @@ const content: Record<string, FAQContent> = {
           },
           {
             q: 'Which lotteries are supported?',
-            a: 'UK National Lottery, German Lotto 6/49, Irish Lotto, Austrian Lotto 6aus45, Swiss Lotto, and Canada Lotto 6/49. More lotteries are on the roadmap.',
+            a: 'UK National Lottery, German Lotto 6/49, Irish Lotto, Austrian Lotto 6aus45, Swiss Lotto, Canada Lotto 6/49, South Africa Lotto, and Polish Lotto. More lotteries are on the roadmap.',
           },
           {
             q: 'What is "My Plays"?',
@@ -75,7 +75,7 @@ const content: Record<string, FAQContent> = {
           },
           {
             q: 'How do I change the app language?',
-            a: 'Go to Account (the person icon) and tap Language. The app supports English, German, and French.',
+            a: 'Go to Account (the person icon) and tap Language. The app supports English, German, French, and Polish.',
           },
         ],
       },
@@ -177,7 +177,7 @@ const content: Record<string, FAQContent> = {
           },
           {
             q: 'Wie ändere ich die App-Sprache?',
-            a: 'Gehe zu „Konto" (das Personen-Symbol) und tippe auf „Sprache". Die App ist auf Englisch, Deutsch und Französisch verfügbar.',
+            a: 'Gehe zu „Konto" (das Personen-Symbol) und tippe auf „Sprache". Die App ist auf Englisch, Deutsch, Französisch und Polnisch verfügbar.',
           },
         ],
       },
@@ -279,7 +279,7 @@ const content: Record<string, FAQContent> = {
           },
           {
             q: 'Comment changer la langue de l\'application ?',
-            a: 'Allez dans Compte (l\'icône personne) et appuyez sur Langue. L\'application est disponible en anglais, allemand et français.',
+            a: 'Allez dans Compte (l\'icône personne) et appuyez sur Langue. L\'application est disponible en anglais, allemand, français et polonais.',
           },
         ],
       },
@@ -326,6 +326,108 @@ const content: Record<string, FAQContent> = {
       },
     ],
   },
+
+  pl: {
+    title: 'FAQ i instrukcja',
+    subtitle: 'Wszystko, co warto wiedzieć o Strategy Tracker i jak z niego korzystać.',
+    sections: [
+      {
+        heading: 'Ogólne',
+        items: [
+          {
+            q: 'Czym jest wartość oczekiwana (EV)?',
+            a: 'Wartość oczekiwana to średni zwrot na każde wydane 1 €, uwzględniający wszystkie klasy nagród, wysokość jackpota i prawdopodobieństwo wygranej w każdej klasie. EV wynoszące 0,40 oznacza, że średnio odzyskujesz 0,40 € za każde wydane euro. Żadna loteria nie ma dodatniego EV — bank zawsze wygrywa — ale EV znacząco różni się w zależności od wysokości jackpota. Strategy Tracker pokazuje, kiedy EV osiąga swój sezonowy szczyt, dzięki czemu grasz przynajmniej w najlepszym możliwym momencie.',
+          },
+          {
+            q: 'Czy Strategy Tracker pomaga wygrywać częściej?',
+            a: 'Nie — i nie będziemy udawać inaczej. Każde losowanie jest niezależne, a szanse są stałe. Żaden system, narzędzie ani strategia nie zmieni prawdopodobieństwa, że Twoje sześć liczb trafi w losowanie. To, co robi Strategy Tracker, to pomoc w zrozumieniu prawdziwego kosztu gry, uczciwe śledzenie Twoich wyników oraz — specjalnie dla niemieckiego Lotto — generator High Number Bias, który wybiera kombinacje wypłacające więcej w razie wygranej.',
+          },
+          {
+            q: 'Jak często aktualizowane są dane losowań?',
+            a: 'Wyniki są pobierane automatycznie za pomocą GitHub Actions w ciągu kilku godzin od zakończenia każdego losowania. Wartość oczekiwana jest przeliczana natychmiast po ogłoszeniu kolejnego jackpota. Zawsze widzisz aktualne dane, bez potrzeby ręcznego odświeżania.',
+          },
+          {
+            q: 'Które loterie są obsługiwane?',
+            a: 'UK National Lottery, niemieckie Lotto 6/49, irlandzkie Lotto, austriackie Lotto 6aus45, Swiss Lotto, kanadyjskie Lotto 6/49, SA Lotto oraz polskie Lotto. Kolejne loterie są w planach.',
+          },
+          {
+            q: 'Czym są „Moje kupony"?',
+            a: '„Moje kupony" pozwalają zapisać kupony, które faktycznie kupiłeś — nie te wygenerowane. Wprowadź swoje liczby i datę losowania, a aplikacja automatycznie oceni je po każdym losowaniu, pokazując liczbę trafień i klasę nagrody. Obsługiwane są też zgłoszenia obejmujące wiele losowań.',
+          },
+          {
+            q: 'Co zawiera plan premium?',
+            a: `Premium odblokowuje wszystkie generatory, pełną analizę częstotliwości, analizę skłonności do dat urodzin, analizę par i trójek oraz dostęp do wszystkich obsługiwanych loterii. Koszt: ${PREMIUM_PRICE_EUR.toFixed(2).replace('.', ',')} €/miesiąc.`,
+          },
+        ],
+      },
+      {
+        heading: 'Jak korzystać z aplikacji',
+        items: [
+          {
+            q: 'Jak generuję kupony?',
+            a: 'Wybierz swoją loterię z listy rozwijanej na górze ekranu, a następnie stuknij jedną z zakładek generatora (Losowy, Zrównoważona suma, Cold Pick itd.). Naciśnij przycisk Generuj, a Twoje kupony pojawią się natychmiast. Każda metoda tworzy nowy zestaw — stuknij ponownie, aby otrzymać kolejny.',
+          },
+          {
+            q: 'Jak zapisać kupon, który faktycznie kupiłem?',
+            a: 'Stuknij zakładkę Moje kupony, a następnie przycisk +. Wprowadź swoje sześć liczb, liczbę dodatkową i datę losowania. Aplikacja oceni go automatycznie, gdy tylko pojawią się wyniki. Możesz dodać też zgłoszenia obejmujące wiele losowań.',
+          },
+          {
+            q: 'Jak sprawdzić, jak poradziły sobie moje wygenerowane kupony?',
+            a: 'Stuknij zakładkę Wyniki. Zobaczysz tam zestawienie według metody generatora pokazujące, ile liczb trafiła każda metoda w poprzednich losowaniach, Twój najlepszy wynik oraz ewentualne serie trafień.',
+          },
+          {
+            q: 'Jak przełączam się między loteriami?',
+            a: 'Skorzystaj z listy rozwijanej loterii na górze dowolnego głównego ekranu. Twoje wygenerowane kupony i wyniki są przechowywane osobno dla każdej loterii, więc przełączenie niczego nie usunie.',
+          },
+          {
+            q: 'Jak zmienić język aplikacji?',
+            a: 'Przejdź do Konta (ikona osoby) i stuknij Język. Aplikacja jest dostępna w językach angielskim, niemieckim, francuskim i polskim.',
+          },
+        ],
+      },
+      {
+        heading: 'Generatory',
+        items: [
+          {
+            q: 'Losowy (Random)',
+            a: 'Wybiera liczby losowo w obrębie każdej historycznej strefy (1–9, 10–19, 20–29, 30–39, 40–49), korzystając z sześciu szablonów stref odzwierciedlających typowe rozkłady losowań. To szybki typ, który uwzględnia sposób, w jaki realne losowania rozkładają się w zakresie liczb — a nie zwykły rzut monetą od 1 do 49.',
+          },
+          {
+            q: 'Zrównoważona suma (Balanced Sum)',
+            a: 'Suma sześciu zwycięskich liczb mieści się w przewidywalnym zakresie dla każdej loterii — nazywamy to „strefą optymalną". Ten generator tworzy wyłącznie kupony, których liczby sumują się w tym zakresie, odfiltrowując kombinacje, które statystycznie rzadziej wygrywają. Nie zmienia to Twoich szans, ale sprawia, że kupony bardziej przypominają historyczne zwycięskie kombinacje.',
+          },
+          {
+            q: 'Cold Pick (Zimne liczby)',
+            a: 'Wskazuje 10 liczb, które najdłużej nie pojawiły się w żadnym losowaniu (najbardziej „zimnych"), a następnie wybiera z nich 6. Opiera się na intuicji, że zaległe liczby mogą wkrótce paść — choć w rzeczywistości każde losowanie jest statystycznie niezależne.',
+          },
+          {
+            q: 'Outdated Pick (Nieaktualny typ)',
+            a: 'Wybiera liczby, które dawniej pojawiały się często w historycznych losowaniach, ale w ostatnim roku były rzadkie. Ranking opiera się na tym, jak bardzo aktualne tempo losowania danej liczby spadło poniżej jej długoterminowej średniej. To liczby, które kiedyś były „gorące", ale ostygły.',
+          },
+          {
+            q: 'High Number Bias (Skłonność ku wysokim liczbom)',
+            a: 'Jedyny generator z prawdziwym argumentem opartym na wartości oczekiwanej. Ponieważ jackpoty niemieckiego Lotto są dzielone między wszystkich zwycięzców, wybór mniej popularnych kombinacji zwiększa Twój oczekiwany udział w nagrodzie. Większość graczy wybiera daty urodzin (1–31) i unika kolejnych liczb — ten generator robi odwrotnie: nadaje liczbom 32–49 trzykrotnie wyższe prawdopodobieństwo, obniża wagę „szczęśliwych" liczb takich jak 7, 11, 13 i 17 oraz wymaga co najmniej jednej pary kolejnych liczb na kuponie. Nie wygrywa częściej niż inne metody, ale gdy wygrywa, rzadziej dzielisz się jackpotem. Obecnie zoptymalizowany dla niemieckiego Lotto 6/49.',
+          },
+          {
+            q: 'Ważony (Weighted)',
+            a: 'Wybiera 6 liczb losowo, ale z wagą opartą na historycznej częstotliwości losowań. Liczby, które padały częściej w przeszłości, mają większą szansę na wybór — choć każda liczba wciąż może się pojawić. Można to traktować jako szybki typ uwzględniający częstotliwość.',
+          },
+          {
+            q: 'Delta',
+            a: 'Buduje kupony na podstawie przyrostowych odstępów (delt) między kolejnymi liczbami, zamiast wybierać liczby bezpośrednio. Odstępy są losowane w ustalonych zakresach tak, aby całkowity rozstęp wynosił co najmniej 38, ostatnia liczba była ≤ 49, a co najwyżej 2 liczby pokrywały się z historycznie skrajnymi losowaniami. Bardziej nietypowe podejście dające inny wzorzec rozkładu niż większość generatorów.',
+          },
+          {
+            q: 'Wheel & Cold Wheel (Systemy)',
+            a: 'Systemy kołowe gwarantują pokrycie: jeśli jakakolwiek zwycięska kombinacja liczb znajdzie się w wybranej puli bazowej, przynajmniej jeden z Twoich kuponów będzie ją zawierał. Standardowe Wheel wybiera losową pulę liczb bazowych. Cold Wheel wykorzystuje jako bazę 15 najbardziej zaległych liczb. Dostępne są trzy rozmiary systemu: 10 liczb (20 kuponów), 15 liczb (8 kuponów) i 15 liczb specjalny (12 z 24 kuponów). Systemy kołowe z założenia generują wiele kuponów — tak działa gwarancja pokrycia.',
+          },
+          {
+            q: 'Najrzadsze i najczęstsze (Least/Most Frequent)',
+            a: 'Te dwa generatory łączą szablony stref z rzeczywistymi danymi o częstotliwości losowań, tworząc kupony faworyzujące albo najrzadziej, albo najczęściej losowane liczby w każdej strefie. Least Frequent celuje w liczby, które historycznie pojawiały się najrzadziej; Most Frequent — w przeciwny koniec skali.',
+          },
+        ],
+      },
+    ],
+  },
 };
 
 const page = content[lang];
@@ -342,6 +444,7 @@ const page = content[lang];
   <link rel="alternate" hreflang="en" href={`${base}/faq`} />
   <link rel="alternate" hreflang="de" href={`${base}/de/faq`} />
   <link rel="alternate" hreflang="fr" href={`${base}/fr/faq`} />
+  <link rel="alternate" hreflang="pl" href={`${base}/pl/faq`} />
   <link rel="alternate" hreflang="x-default" href={`${base}/faq`} />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -424,13 +527,14 @@ const page = content[lang];
       <option value="en" selected={lang === 'en'}>English</option>
       <option value="de" selected={lang === 'de'}>Deutsch</option>
       <option value="fr" selected={lang === 'fr'}>Français</option>
+      <option value="pl" selected={lang === 'pl'}>Polski</option>
     </select>
   </div>
 </nav>
 
 <script>
   const sel = document.getElementById('lang-switcher') as HTMLSelectElement;
-  const faqPaths: Record<string, string> = { en: '/faq', de: '/de/faq', fr: '/fr/faq' };
+  const faqPaths: Record<string, string> = { en: '/faq', de: '/de/faq', fr: '/fr/faq', pl: '/pl/faq' };
   sel?.addEventListener('change', () => { window.location.href = faqPaths[sel.value] ?? '/faq'; });
 </script>
 
@@ -465,8 +569,8 @@ const page = content[lang];
     <nav class="footer-nav">
       <a href={langPaths[lang]}>{t.nav_home}</a>
       <a href={faqPaths[lang]}>FAQ</a>
-      <a href={`${langPaths[lang]}privacy`}>{lang === 'de' ? 'Datenschutz' : lang === 'fr' ? 'Confidentialité' : 'Privacy'}</a>
-      <a href={`${langPaths[lang]}legal`}>{lang === 'de' ? 'Impressum' : lang === 'fr' ? 'Mentions légales' : 'Legal'}</a>
+      <a href={`${langPaths[lang]}privacy`}>{lang === 'de' ? 'Datenschutz' : lang === 'fr' ? 'Confidentialité' : lang === 'pl' ? 'Prywatność' : 'Privacy'}</a>
+      <a href={`${langPaths[lang]}legal`}>{lang === 'de' ? 'Impressum' : lang === 'fr' ? 'Mentions légales' : lang === 'pl' ? 'Nota prawna' : 'Legal'}</a>
     </nav>
     <p class="footer-copy">{t.footer_copy}</p>
   </div>

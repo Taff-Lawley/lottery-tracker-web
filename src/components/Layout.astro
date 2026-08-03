@@ -5,7 +5,7 @@ import '../styles/global.css';
 
 interface Props {
   title: string;
-  lang?: 'en' | 'de' | 'fr';
+  lang?: 'en' | 'de' | 'fr' | 'pl';
   noindex?: boolean;
   showDownload?: boolean;
   showLangSwitcher?: boolean;
@@ -14,8 +14,8 @@ interface Props {
 const { title, lang = 'en', noindex = false, showDownload = true, showLangSwitcher = true } = Astro.props;
 const t = translations[lang];
 
-const langPaths: Record<string, string> = { en: '/', de: '/de/', fr: '/fr/' };
-const faqPaths:  Record<string, string> = { en: '/faq', de: '/de/faq', fr: '/fr/faq' };
+const langPaths: Record<string, string> = { en: '/', de: '/de/', fr: '/fr/', pl: '/pl/' };
+const faqPaths:  Record<string, string> = { en: '/faq', de: '/de/faq', fr: '/fr/faq', pl: '/pl/faq' };
 const home = langPaths[lang];
 ---
 
@@ -65,6 +65,7 @@ const home = langPaths[lang];
         <option value="en" selected={lang === 'en'}>English</option>
         <option value="de" selected={lang === 'de'}>Deutsch</option>
         <option value="fr" selected={lang === 'fr'}>Français</option>
+        <option value="pl" selected={lang === 'pl'}>Polski</option>
       </select>
     )}
   </div>
@@ -81,10 +82,10 @@ const home = langPaths[lang];
     <div class="footer-links">
       <a href={home}>{t.nav_home}</a>
       <a href={faqPaths[lang]}>FAQ</a>
-      <a href={`${home}privacy`}>{lang === 'de' ? 'Datenschutz' : lang === 'fr' ? 'Confidentialité' : 'Privacy'}</a>
-      <a href={`${home}legal`}>{lang === 'de' ? 'Impressum' : lang === 'fr' ? 'Mentions légales' : 'Legal'}</a>
+      <a href={`${home}privacy`}>{lang === 'de' ? 'Datenschutz' : lang === 'fr' ? 'Confidentialité' : lang === 'pl' ? 'Prywatność' : 'Privacy'}</a>
+      <a href={`${home}legal`}>{lang === 'de' ? 'Impressum' : lang === 'fr' ? 'Mentions légales' : lang === 'pl' ? 'Nota prawna' : 'Legal'}</a>
     </div>
-    <p class="footer-copy">&copy; {new Date().getFullYear()} Adrian Lawley. {lang === 'de' ? 'Alle Rechte vorbehalten.' : lang === 'fr' ? 'Tous droits réservés.' : 'All rights reserved.'}</p>
+    <p class="footer-copy">&copy; {new Date().getFullYear()} Adrian Lawley. {lang === 'de' ? 'Alle Rechte vorbehalten.' : lang === 'fr' ? 'Tous droits réservés.' : lang === 'pl' ? 'Wszelkie prawa zastrzeżone.' : 'All rights reserved.'}</p>
   </div>
 </footer>
 

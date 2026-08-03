@@ -7,7 +7,7 @@ export default defineConfig({
   site: 'https://strategy-tracker.lawley.de',
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'de', 'fr'],
+    locales: ['en', 'de', 'fr', 'pl'],
     routing: {
       prefixDefaultLocale: false,
     },

@@ -4,7 +4,7 @@ import DownloadSection from './DownloadSection.astro';
 import '../styles/global.css';
 
 interface Props {
-  lang: 'en' | 'de' | 'fr';
+  lang: 'en' | 'de' | 'fr' | 'pl';
 }
 
 const { lang } = Astro.props;
@@ -14,13 +14,14 @@ const base = 'https://strategy-tracker.lawley.de';
 const canonical = lang === 'en' ? `${base}/` : `${base}/${lang}/`;
 
 const descriptions: Record<string, string> = {
-  en: 'Strategy Tracker gives lottery players real statistical insights: expected value per draw, number frequency analysis, birthday bias detection and more. Available for UK, German, Canadian, Irish, Austrian, Swiss and South African lotteries.',
-  de: 'Strategy Tracker liefert Lottospielern echte statistische Einblicke: Erwartungswert pro Ziehung, Zahlenhäufigkeitsanalyse, Geburtstags-Bias und mehr. Verfügbar für UK, Deutschland, Kanada, Irland, Österreich, die Schweiz und Südafrika.',
-  fr: 'Strategy Tracker donne aux joueurs de loterie de vrais insights statistiques : valeur attendue par tirage, analyse de la fréquence des numéros, détection du biais anniversaire et plus. Disponible pour UK, Allemagne, Canada, Irlande, Autriche, Suisse et Afrique du Sud.',
+  en: 'Strategy Tracker gives lottery players real statistical insights: expected value per draw, number frequency analysis, birthday bias detection and more. Available for UK, German, Canadian, Irish, Austrian, Swiss, South African and Polish lotteries.',
+  de: 'Strategy Tracker liefert Lottospielern echte statistische Einblicke: Erwartungswert pro Ziehung, Zahlenhäufigkeitsanalyse, Geburtstags-Bias und mehr. Verfügbar für UK, Deutschland, Kanada, Irland, Österreich, die Schweiz, Südafrika und Polen.',
+  fr: 'Strategy Tracker donne aux joueurs de loterie de vrais insights statistiques : valeur attendue par tirage, analyse de la fréquence des numéros, détection du biais anniversaire et plus. Disponible pour UK, Allemagne, Canada, Irlande, Autriche, Suisse, Afrique du Sud et Pologne.',
+  pl: 'Strategy Tracker dostarcza graczom loterii prawdziwe statystyczne informacje: wartość oczekiwaną każdego losowania, analizę częstotliwości liczb, wykrywanie skłonności do dat urodzin i wiele więcej. Dostępny dla loterii z Wielkiej Brytanii, Niemiec, Kanady, Irlandii, Austrii, Szwajcarii, RPA i Polski.',
 };
 
-const langPaths: Record<string, string> = { en: '/', de: '/de/', fr: '/fr/' };
-const faqPaths: Record<string, string> = { en: '/faq', de: '/de/faq', fr: '/fr/faq' };
+const langPaths: Record<string, string> = { en: '/', de: '/de/', fr: '/fr/', pl: '/pl/' };
+const faqPaths: Record<string, string> = { en: '/faq', de: '/de/faq', fr: '/fr/faq', pl: '/pl/faq' };
 
 const seoLinks: Partial<Record<string, Array<{ text: string; url: string }>>> = {
   en: [
@@ -39,6 +40,9 @@ const seoLinks: Partial<Record<string, Array<{ text: string; url: string }>>> = 
   fr: [
     { text: 'Analyses du Loto 6/49', url: 'https://loto-649-statistiques.lawley.de' },
   ],
+  pl: [
+    { text: 'Statystyki losowań polskiego Lotto', url: 'https://polskie-lotto-statystyki.lawley.de' },
+  ],
 };
 const statsLinks = seoLinks[lang] ?? [];
 ---
@@ -50,7 +54,7 @@ const statsLinks = seoLinks[lang] ?? [];
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="generator" content={Astro.generator} />
 
-  <title>Strategy Tracker — {lang === 'de' ? 'Lotto-Statistiken & Erwartungswertanalyse' : lang === 'fr' ? 'Statistiques de Loterie & Analyse VE' : 'Lottery Statistics & Expected Value Analysis'}</title>
+  <title>Strategy Tracker — {lang === 'de' ? 'Lotto-Statistiken & Erwartungswertanalyse' : lang === 'fr' ? 'Statistiques de Loterie & Analyse VE' : lang === 'pl' ? 'Statystyki Loterii i Analiza Wartości Oczekiwanej' : 'Lottery Statistics & Expected Value Analysis'}</title>
   <meta name="description" content={descriptions[lang]} />
   <link rel="canonical" href={canonical} />
 
@@ -58,6 +62,7 @@ const statsLinks = seoLinks[lang] ?? [];
   <link rel="alternate" hreflang="en" href={`${base}/`} />
   <link rel="alternate" hreflang="de" href={`${base}/de/`} />
   <link rel="alternate" hreflang="fr" href={`${base}/fr/`} />
+  <link rel="alternate" hreflang="pl" href={`${base}/pl/`} />
   <link rel="alternate" hreflang="x-default" href={`${base}/`} />
 
   <!-- Open Graph -->
@@ -105,6 +110,7 @@ const statsLinks = seoLinks[lang] ?? [];
       <option value="en" selected={lang === 'en'}>English</option>
       <option value="de" selected={lang === 'de'}>Deutsch</option>
       <option value="fr" selected={lang === 'fr'}>Français</option>
+      <option value="pl" selected={lang === 'pl'}>Polski</option>
     </select>
   </div>
 </nav>
@@ -213,6 +219,7 @@ const statsLinks = seoLinks[lang] ?? [];
       <div class="country-chip"><span class="country-flag">🇦🇹</span> Austrian Lotto</div>
       <div class="country-chip"><span class="country-flag">🇨🇭</span> Swiss Lotto</div>
       <div class="country-chip"><span class="country-flag">🇿🇦</span> SA Lotto</div>
+      <div class="country-chip"><span class="country-flag">🇵🇱</span> Polish Lotto</div>
     </div>
   </div>
 </section>

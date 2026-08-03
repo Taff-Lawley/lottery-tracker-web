@@ -2,7 +2,7 @@
 import { translations } from '../i18n/translations';
 
 interface Props {
-  lang: 'en' | 'de' | 'fr';
+  lang: 'en' | 'de' | 'fr' | 'pl';
 }
 
 const { lang } = Astro.props;
@@ -12,7 +12,7 @@ const t = translations[lang];
 <section id="download" class="download-section">
   <div class="section-inner download-inner">
     <p class="download-eyebrow">
-      {lang === 'de' ? 'Kostenlos laden' : lang === 'fr' ? 'Téléchargement gratuit' : 'Free to download'}
+      {lang === 'de' ? 'Kostenlos laden' : lang === 'fr' ? 'Téléchargement gratuit' : lang === 'pl' ? 'Pobierz za darmo' : 'Free to download'}
     </p>
     <h2>{t.download_title}</h2>
     <p class="download-subtitle">{t.download_subtitle}</p>
