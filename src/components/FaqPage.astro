@@ -12,9 +12,9 @@ const { lang } = Astro.props;
 const t = translations[lang];
 
 const base = 'https://strategy-tracker.lawley.de';
-const canonical = lang === 'en' ? `${base}/faq` : `${base}/${lang}/faq`;
+const canonical = lang === 'en' ? `${base}/faq/` : `${base}/${lang}/faq/`;
 const langPaths: Record<string, string> = { en: '/', de: '/de/', fr: '/fr/', pl: '/pl/' };
-const faqPaths: Record<string, string> = { en: '/faq', de: '/de/faq', fr: '/fr/faq', pl: '/pl/faq' };
+const faqPaths: Record<string, string> = { en: '/faq/', de: '/de/faq/', fr: '/fr/faq/', pl: '/pl/faq/' };
 
 type FAQItem = { q: string; a: string };
 type FAQSection = { heading: string; items: FAQItem[] };
@@ -441,11 +441,11 @@ const page = content[lang];
   <title>{page.title} — Strategy Tracker</title>
   <meta name="description" content={page.subtitle} />
   <link rel="canonical" href={canonical} />
-  <link rel="alternate" hreflang="en" href={`${base}/faq`} />
-  <link rel="alternate" hreflang="de" href={`${base}/de/faq`} />
-  <link rel="alternate" hreflang="fr" href={`${base}/fr/faq`} />
-  <link rel="alternate" hreflang="pl" href={`${base}/pl/faq`} />
-  <link rel="alternate" hreflang="x-default" href={`${base}/faq`} />
+  <link rel="alternate" hreflang="en" href={`${base}/faq/`} />
+  <link rel="alternate" hreflang="de" href={`${base}/de/faq/`} />
+  <link rel="alternate" hreflang="fr" href={`${base}/fr/faq/`} />
+  <link rel="alternate" hreflang="pl" href={`${base}/pl/faq/`} />
+  <link rel="alternate" hreflang="x-default" href={`${base}/faq/`} />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <style>
