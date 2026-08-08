@@ -1,0 +1,60 @@
+---
+import { translations } from '../i18n/translations';
+
+interface Props {
+  lang: 'en' | 'de' | 'fr' | 'pl';
+  privacyHref: string;
+  gaId?: string;
+}
+
+const { lang, privacyHref, gaId = 'G-9JEKEP5J11' } = Astro.props;
+const t = translations[lang];
+---
+
+<script define:vars={{ gaId }}>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(...args){ window.dataLayer.push(args); }
+  window.gtag = gtag;
+  gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    wait_for_update: 500,
+  });
+</script>
+<script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+<script define:vars={{ gaId }}>
+  window.gtag('js', new Date());
+  window.gtag('config', gaId);
+</script>
+
+<div id="cookie-banner" style="display:none">
+  <div class="cookie-inner">
+    <p>{t.cookie_text} <a href={privacyHref}>{t.cookie_privacy}</a>.</p>
+    <div class="cookie-buttons">
+      <button class="cookie-btn cookie-btn-accept" id="cookie-accept">{t.cookie_accept}</button>
+      <button class="cookie-btn cookie-btn-decline" id="cookie-decline">{t.cookie_decline}</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const consent = localStorage.getItem('cookie_consent');
+    if (consent === 'granted') {
+      (window as any).gtag('consent', 'update', { analytics_storage: 'granted' });
+    } else if (!consent) {
+      document.getElementById('cookie-banner')!.style.display = 'block';
+    }
+    document.getElementById('cookie-accept')?.addEventListener('click', () => {
+      localStorage.setItem('cookie_consent', 'granted');
+      (window as any).gtag('consent', 'update', { analytics_storage: 'granted' });
+      document.getElementById('cookie-banner')!.style.display = 'none';
+    });
+    document.getElementById('cookie-decline')?.addEventListener('click', () => {
+      localStorage.setItem('cookie_consent', 'denied');
+      document.getElementById('cookie-banner')!.style.display = 'none';
+    });
+  })();
+</script>

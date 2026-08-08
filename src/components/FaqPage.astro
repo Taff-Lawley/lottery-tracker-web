@@ -1,6 +1,7 @@
 ---
 import { translations } from '../i18n/translations';
 import DownloadSection from './DownloadSection.astro';
+import CookieConsent from './CookieConsent.astro';
 import '../styles/global.css';
 import { PREMIUM_PRICE_EUR } from '../constants';
 
@@ -575,6 +576,8 @@ const page = content[lang];
     <p class="footer-copy">{t.footer_copy}</p>
   </div>
 </footer>
+
+<CookieConsent lang={lang} privacyHref={`${langPaths[lang]}privacy`} />
 
 </body>
 </html>

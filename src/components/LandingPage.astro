@@ -1,6 +1,7 @@
 ---
 import { translations } from '../i18n/translations';
 import DownloadSection from './DownloadSection.astro';
+import CookieConsent from './CookieConsent.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -245,6 +246,8 @@ const statsLinks = seoLinks[lang] ?? [];
     window.location.href = langPaths[switcher.value];
   });
 </script>
+
+<CookieConsent lang={lang} privacyHref={`${langPaths[lang]}privacy`} />
 
 </body>
 </html>
