@@ -1,7 +1,6 @@
 ---
 import { translations } from '../i18n';
 import GalleryModal from '../components/GalleryModal.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import '../styles/global.css';
 const t = translations.de;
 const year = new Date().getFullYear();
@@ -59,7 +58,6 @@ const canonical = 'https://lawley.de/';
     </div>
     <div class="nav-links">
       <a href="#about">{t.nav_about}</a>
-      <a href="#projects">{t.nav_projects}</a>
       <a href="#contact">{t.nav_contact}</a>
     </div>
   </div>
@@ -105,29 +103,6 @@ const canonical = 'https://lawley.de/';
     (document.getElementById('cv-downloads') as HTMLElement).hidden = false;
   }
 </script>
-
-<section class="projects" id="projects">
-  <div class="projects-inner">
-    <div class="section-header">
-      <h2>{t.projects_h2}</h2>
-      <p>{t.projects_sub}</p>
-    </div>
-    <div class="projects-grid">
-      {t.projects.map((p) => (
-        <ProjectCard
-          tag={p.tag}
-          title={p.title}
-          description={p.description}
-          stack={p.stack}
-          url={p.url}
-          screenshots={p.screenshots}
-          linkText={t[p.link]}
-          galleryBtn={t.gallery_btn}
-        />
-      ))}
-    </div>
-  </div>
-</section>
 
 <section class="contact" id="contact">
   <div class="contact-inner">
